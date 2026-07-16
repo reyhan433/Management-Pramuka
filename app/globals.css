@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #070b14;     /* very dark navy */
+  --bg2: #0b1220;    /* navy */
+  --bg3: #0f1a2d;    /* deep navy panel */
+
+  --copper: #d08c3f;   /* primary */
+  --copper2: #f3b562;  /* highlight */
+  --jade: #2bbd8a;     /* accent */
+  --ice: #63d6ff;      /* extra accent */
+
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.12);
+
+  --shadow: 0 22px 70px rgba(0, 0, 0, 0.65);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(950px 560px at 18% 18%, rgba(208,140,63,.20), transparent 60%),
+    radial-gradient(920px 560px at 84% 76%, rgba(43,189,138,.16), transparent 62%),
+    radial-gradient(640px 440px at 70% 22%, rgba(99,214,255,.10), transparent 62%),
+    linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+}
+
+/* selection */
+::selection {
+  background: rgba(208,140,63,.35);
+  color: white;
+}
+
+/* focus ring global */
+:focus-visible {
+  outline: 2px solid rgba(243,181,98,.55);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* scrollbar */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(208,140,63,.28);
+  border: 2px solid var(--bg2);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(208,140,63,.38);
 }

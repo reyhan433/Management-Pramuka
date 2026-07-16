@@ -1,0 +1,785 @@
+.loginBody {
+  --primary: #4f46e5;
+  --primary2: #6d28d9;
+  --accent: #f97316;
+
+  --text: rgba(15, 23, 42, 0.92);
+  --muted: rgba(15, 23, 42, 0.66);
+  --line: rgba(15, 23, 42, 0.16);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 520ms;
+  --dur-4: 860ms;
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: clamp(14px, 3vw, 38px);
+  overflow: hidden;
+  position: relative;
+
+  /* base background (luar card) */
+  background:
+    radial-gradient(1100px 700px at 18% 18%, rgba(79, 70, 229, 0.22), transparent 60%),
+    radial-gradient(980px 680px at 84% 76%, rgba(109, 40, 217, 0.18), transparent 62%),
+    radial-gradient(740px 520px at 70% 22%, rgba(249, 115, 22, 0.14), transparent 62%),
+    radial-gradient(520px 420px at 30% 85%, rgba(56, 189, 248, 0.1), transparent 60%),
+    linear-gradient(180deg, #070a10 0%, #0b1220 55%, #070a10 100%);
+
+  color: var(--text);
+}
+
+.loginBody * {
+  box-sizing: border-box;
+}
+
+/* star grid halus di luar card */
+.loginBody::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.14;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.5px),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.6px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px, 64px 64px, 44px 44px, 44px 44px;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  animation: gridDrift 22s linear infinite;
+}
+
+@keyframes gridDrift {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 220px 160px, -320px 240px, 44px 0, 0 44px;
+  }
+}
+
+/* ======================
+   CONTAINER / CARD
+====================== */
+.loginContainer {
+  /* state-driven variables (switch animasi background) */
+  --sceneShift: 180px;
+  --sceneHue: 0deg;
+  --sceneOpacity: 0.75;
+
+  position: relative;
+  width: min(920px, 100%);
+  height: 520px;
+
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.86);
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 26px 90px rgba(0, 0, 0, 0.55);
+
+  overflow: hidden;
+  z-index: 1;
+
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-3) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out);
+  will-change: transform;
+}
+
+/* entrance */
+.mounted .loginContainer {
+  animation: cardEnter 820ms var(--ease-smooth) both;
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.loginContainer:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 34px 110px rgba(0, 0, 0, 0.62);
+}
+
+/* active mode (REGISTER) */
+.active {
+  --sceneShift: -180px;
+  --sceneHue: 42deg; /* ganti vibe saat pindah */
+  --sceneOpacity: 0.82;
+}
+
+/* aurora overlay dalam card */
+.loginContainer::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  pointer-events: none;
+  z-index: 1;
+
+  background:
+    radial-gradient(closest-side at 26% 28%, rgba(79, 70, 229, 0.55), transparent 62%),
+    radial-gradient(closest-side at 78% 26%, rgba(109, 40, 217, 0.42), transparent 64%),
+    radial-gradient(closest-side at 62% 82%, rgba(249, 115, 22, 0.3), transparent 66%),
+    radial-gradient(closest-side at 32% 78%, rgba(56, 189, 248, 0.22), transparent 66%),
+    conic-gradient(
+      from 210deg at 55% 45%,
+      rgba(79, 70, 229, 0.22),
+      rgba(109, 40, 217, 0.14),
+      rgba(249, 115, 22, 0.12),
+      rgba(56, 189, 248, 0.1),
+      rgba(79, 70, 229, 0.22)
+    );
+
+  opacity: var(--sceneOpacity);
+  filter: blur(34px) saturate(1.25) hue-rotate(var(--sceneHue));
+  mix-blend-mode: screen;
+
+  transform: translate3d(var(--sceneShift), -1%, 0) rotate(-6deg);
+  transition:
+    transform 980ms var(--ease-smooth),
+    filter 980ms var(--ease-smooth),
+    opacity 980ms var(--ease-smooth);
+  will-change: transform, filter, opacity;
+}
+
+/* badge */
+.loginContainer::before {
+  content: "⚜ PRAMUKA";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 20;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+
+  padding: 8px 12px;
+  border-radius: 999px;
+
+  color: rgba(15, 23, 42, 0.86);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+/* ======================
+   ALERT / TOAST
+====================== */
+.alert {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px) scale(0.99);
+
+  width: min(560px, calc(100% - 28px));
+  padding: 10px 12px;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.05) inset,
+    0 18px 50px rgba(15, 23, 42, 0.14);
+
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    transform var(--dur-3) var(--ease-smooth);
+}
+
+.alertShow {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.alertDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.06);
+}
+
+.alertText {
+  font-size: 13px;
+  font-weight: 750;
+  color: rgba(15, 23, 42, 0.9);
+  line-height: 1.25;
+}
+
+.alertClose {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.04);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.alertClose:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.alertClose:active {
+  transform: translateY(1px);
+}
+
+.alertError {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.alertError .alertDot {
+  background: rgba(239, 68, 68, 0.95);
+}
+
+.alertSuccess {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.alertSuccess .alertDot {
+  background: rgba(34, 197, 94, 0.95);
+}
+
+/* ======================
+   FORM BOX
+====================== */
+.formBox {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+
+  padding: 0 clamp(22px, 3.4vw, 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  z-index: 10;
+}
+
+.formBox.login {
+  left: 0;
+}
+
+.formBox.register {
+  right: 0;
+}
+
+/* base animation */
+.animation {
+  transition:
+    transform var(--dur-4) var(--ease-smooth),
+    opacity var(--dur-3) var(--ease-out),
+    filter var(--dur-3) var(--ease-out);
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* stagger */
+.formBox .animation:nth-child(1) {
+  transition-delay: 0ms;
+}
+.formBox .animation:nth-child(2) {
+  transition-delay: 40ms;
+}
+.formBox .animation:nth-child(3) {
+  transition-delay: 80ms;
+}
+.formBox .animation:nth-child(4) {
+  transition-delay: 120ms;
+}
+.formBox .animation:nth-child(5) {
+  transition-delay: 160ms;
+}
+.formBox .animation:nth-child(6) {
+  transition-delay: 200ms;
+}
+
+/* SWITCH LOGIN -> REGISTER */
+.loginContainer.active .login .animation {
+  transform: translate3d(-24%, 0, 0) scale(0.985);
+  opacity: 0;
+  filter: blur(9px);
+}
+
+.register .animation {
+  transform: translate3d(18%, 0, 0) scale(0.985);
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.loginContainer.active .register .animation {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* titles */
+.formBox h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+/* inputs */
+.inputBox {
+  position: relative;
+  margin-top: 18px;
+}
+
+.inputBox input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 12px;
+  padding: 0 14px;
+  outline: none;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  background: rgba(255, 255, 255, 0.84);
+  transition:
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.inputBox input::placeholder {
+  color: transparent;
+}
+
+.inputBox label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: 0.28s var(--ease-out);
+  color: var(--muted);
+}
+
+.inputBox input:focus {
+  border-color: rgba(79, 70, 229, 0.5);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+  background: rgba(255, 255, 255, 0.96);
+  transform: translateY(-1px);
+}
+
+.inputBox input:not(:placeholder-shown) ~ label,
+.inputBox input:focus ~ label {
+  top: -8px;
+  transform: translateY(0);
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(79, 70, 229, 0.92);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 0 8px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+/* button */
+.btn {
+  margin-top: 26px;
+  height: 46px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(79, 70, 229, 0.25);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 1), rgba(109, 40, 217, 1));
+  color: #fff !important;
+
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  font-weight: 950;
+  letter-spacing: 0.3px;
+
+  box-shadow:
+    0 18px 55px rgba(79, 70, 229, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+
+.btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+  transform: translateX(-140%);
+  transition: transform 700ms var(--ease-smooth);
+}
+
+.btn:hover::before {
+  transform: translateX(140%);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(79, 70, 229, 0.42);
+  box-shadow:
+    0 24px 70px rgba(79, 70, 229, 0.26),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+/* links */
+.regiLink {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: rgba(15, 23, 42, 0.62);
+}
+
+.regiLink span {
+  color: rgba(79, 70, 229, 0.95);
+  cursor: pointer;
+  font-weight: 950;
+}
+
+/* sembunyikan link sesuai mode */
+.loginContainer .register .regiLink {
+  transform: translate3d(18%, 0, 0);
+  opacity: 0;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.loginContainer.active .login .regiLink {
+  transform: translate3d(-18%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loginContainer.active .register .regiLink {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+/* ======================
+   INFO PANEL
+====================== */
+.infoContent {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+
+  z-index: 6;
+  pointer-events: none;
+
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    visibility var(--dur-2) var(--ease-out);
+}
+
+.infoContent h2 {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 28px);
+  font-weight: 950;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.15;
+  max-width: 280px;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.infoContent.login {
+  right: 0;
+  align-items: flex-end;
+  text-align: right;
+  padding: 0 clamp(18px, 3.2vw, 46px) 60px clamp(70px, 12vw, 160px);
+}
+
+.infoContent.register {
+  left: 0;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0 clamp(70px, 12vw, 160px) 60px clamp(18px, 3.2vw, 46px);
+}
+
+.infoContent.login::after {
+  content: "Masuk untuk melanjutkan aktivitas gugus depan";
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.2px;
+  color: rgba(15, 23, 42, 0.7);
+  max-width: 280px;
+  line-height: 1.35;
+}
+
+.infoContent.register::after {
+  content: "Daftar dan kelola kegiatan, anggota, dan administrasi";
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.2px;
+  color: rgba(15, 23, 42, 0.7);
+  max-width: 280px;
+  line-height: 1.35;
+}
+
+.loginContainer .infoContent.register {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loginContainer.active .infoContent.register {
+  opacity: 1;
+  visibility: visible;
+}
+
+.loginContainer.active .infoContent.login {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ======================
+   SHAPES
+====================== */
+.curvedShape,
+.curvedShape2 {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2; /* di atas aurora overlay, tapi di bawah form */
+  filter: blur(10px);
+  opacity: 0.55;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 980ms var(--ease-smooth),
+    opacity 980ms var(--ease-smooth);
+  will-change: transform, opacity;
+}
+
+/* Blob 1 (kanan atas) */
+.curvedShape {
+  width: 520px;
+  height: 520px;
+  right: -160px;
+  top: -190px;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(79, 70, 229, 0.85),
+    rgba(109, 40, 217, 0.55) 48%,
+    rgba(249, 115, 22, 0.22) 78%,
+    transparent 100%
+  );
+
+  border-radius: 44% 56% 52% 48% / 44% 45% 55% 56%;
+  animation: blobMorph 10s ease-in-out infinite;
+}
+
+/* Blob 2 (kiri bawah) */
+.curvedShape2 {
+  width: 560px;
+  height: 560px;
+  left: -210px;
+  bottom: -230px;
+
+  background: radial-gradient(
+    circle at 60% 55%,
+    rgba(56, 189, 248, 0.55),
+    rgba(79, 70, 229, 0.4) 46%,
+    rgba(249, 115, 22, 0.2) 78%,
+    transparent 100%
+  );
+
+  border-radius: 54% 46% 44% 56% / 52% 44% 56% 48%;
+  animation: blobMorph2 12s ease-in-out infinite;
+}
+
+@keyframes blobMorph {
+  0%,
+  100% {
+    border-radius: 44% 56% 52% 48% / 44% 45% 55% 56%;
+  }
+  50% {
+    border-radius: 52% 48% 44% 56% / 55% 42% 58% 45%;
+  }
+}
+
+@keyframes blobMorph2 {
+  0%,
+  100% {
+    border-radius: 54% 46% 44% 56% / 52% 44% 56% 48%;
+  }
+  50% {
+    border-radius: 46% 54% 58% 42% / 44% 54% 46% 56%;
+  }
+}
+
+/* saat pindah ke REGISTER */
+.loginContainer.active .curvedShape {
+  transform: translate3d(-250px, 60px, 0) rotate(6deg) scale(1.03);
+  opacity: 0.62;
+}
+
+.loginContainer.active .curvedShape2 {
+  transform: translate3d(260px, -80px, 0) rotate(-6deg) scale(1.03);
+  opacity: 0.6;
+}
+
+/* ======================
+   RESPONSIVE (TABLET)
+====================== */
+@media (max-width: 860px) {
+  .loginContainer {
+    height: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* biar background luar tetap kelihatan (ada “bingkai”/margin) */
+  .loginBody {
+    padding: 16px;
+    min-height: 100svh;
+    align-items: stretch;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* card hampir full layar, tapi masih ada margin 16px => background terlihat */
+  .loginContainer {
+    width: 100%;
+    height: auto;
+    min-height: calc(100svh - 32px);
+    border-radius: 18px; /* jangan 0 */
+  }
+
+  .infoContent {
+    display: none;
+  }
+
+  /* toast full width dalam card */
+  .alert {
+    top: calc(env(safe-area-inset-top) + 58px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    transform: translateY(-8px) scale(0.99);
+  }
+  .alertShow {
+    transform: translateY(0) scale(1);
+  }
+
+  /* form ikut tinggi card + rapi di tengah */
+  .formBox {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+
+    width: 100%;
+    height: auto;
+    min-height: calc(100svh - 32px);
+
+    padding:
+      calc(env(safe-area-inset-top) + 112px)
+      18px
+      calc(env(safe-area-inset-bottom) + 28px);
+
+    justify-content: center;
+  }
+
+  /* tampilkan 1 form saja */
+  .loginContainer .formBox.login { display: block; }
+  .loginContainer .formBox.register { display: none; }
+  .loginContainer.active .formBox.login { display: none; }
+  .loginContainer.active .formBox.register { display: block; }
+
+  /* tombol biar full */
+  .btn { width: 100%; }
+
+  /* optional: biar ringan di HP */
+  .curvedShape,
+  .curvedShape2 {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .loginBody { padding: 12px; }
+
+  .loginContainer {
+    min-height: calc(100svh - 24px);
+  }
+
+  .formBox {
+    min-height: calc(100svh - 24px);
+    padding:
+      calc(env(safe-area-inset-top) + 104px)
+      14px
+      calc(env(safe-area-inset-bottom) + 24px);
+  }
+}
+
+@media (max-width: 640px) {
+  .loginContainer {
+    background:
+      radial-gradient(900px 650px at 18% 22%, rgba(79, 70, 229, 0.26), transparent 58%),
+      radial-gradient(850px 650px at 86% 36%, rgba(109, 40, 217, 0.22), transparent 60%),
+      radial-gradient(780px 620px at 55% 82%, rgba(56, 189, 248, 0.18), transparent 62%),
+      linear-gradient(180deg, rgba(250, 250, 255, 0.96) 0%, rgba(235, 238, 255, 0.92) 100%);
+  }
+}
